@@ -1,6 +1,6 @@
 ---
 name: meridian
-description: Use when the user asks about their Meridian projects, risks, milestones, change requests, status reports, stakeholders, retrospectives, access reviews, team, timesheets or time tracking, or wants to log time, start or stop a timer, save a status report, or report a problem with Meridian itself. Covers which Meridian MCP tool to call and the rules for writing safely.
+description: Use when the user asks about their Meridian dashboard, projects, work items, sprints, requirements, risks, milestones, change requests, status reports, stakeholders, retrospectives, access reviews, team, timesheets or time tracking, or wants to log time, start or stop a timer, create or update a work item, save a status report, or report a problem with Meridian itself. Covers which Meridian MCP tool to call and the rules for writing safely.
 ---
 
 # Meridian
@@ -38,6 +38,42 @@ Start with a list tool to find ids, then call the detail tool. Dates are `YYYY-M
 
 If a call fails with a permission or plan error, call `get_my_access` and explain what it says
 rather than retrying.
+
+## More read tools
+
+| Ask | Tool |
+| --- | --- |
+| "What needs me today?": decisions, late reviews, due work items, mentions, hours, who is away | `get_my_dashboard` |
+| Who is on leave in a date range | `list_leave` |
+| Earned value numbers for a project (Admins, when switched on) | `get_evm_metrics` |
+| Work items: list, open by key, search, states, history | `list_work_items`, `get_work_item`, `search_work_items`, `list_work_item_states`, `list_work_item_activity` |
+| My work items across projects (assigned, created, followed) | `list_my_work_items` |
+| Saved views, comments, notifications | `list_saved_views`, `run_saved_view`, `list_comments`, `list_notifications` |
+| Sprints and the sprint board | `list_sprints`, `get_sprint_board` |
+| Branch name and a Markdown brief to work from | `get_branch_name`, `get_work_item_prompt` |
+| Files attached to a work item | `list_attachments`, `get_attachment` |
+| Project members, labels, project access report (Admins) | `list_project_members`, `list_labels`, `get_project_membership_report` |
+| Requirements, their owners and the traceability matrix | `list_requirements`, `get_requirement`, `list_responsibility_roles`, `get_traceability_matrix` |
+| One script that combines several reads (when switched on) | `search_meridian_api`, `run_meridian_script` |
+
+Work items and requirements appear only when they are switched on for the organization. A work item key
+looks like `WEB-42`; prefer it over an id when the user gives one.
+
+## Changing work items and requirements
+
+The work item tools (`create_work_item`, `update_work_item`, `move_work_item`, `archive_work_item`,
+`add_comment`, `bulk_update_work_items`, `complete_sprint` and the rest) and the requirement tools
+(`create_requirement`, `update_requirement`, `assign_responsibility_role` and the rest) follow the same
+rules as time entries:
+
+1. Read first, so you have current ids, states and `expectedUpdatedAt` (or `expectedVersion`) values.
+   Never guess an id, a state or a person.
+2. Call with `dryRun: true`, show the user the preview, and only after they agree call again with
+   `dryRun: false` and a fresh UUID v4 `idempotencyKey`.
+3. If a write is refused because the record changed, read it again and ask the user before retrying.
+4. Closing an item that still has open sub-items, completing a sprint and bulk updates change many
+   records: list exactly what will change and get the user's explicit go-ahead.
+5. `delete_attachment` removes a file for good. Confirm the file name with the user first.
 
 ## Writing time entries
 
@@ -107,4 +143,4 @@ Meridian, never for issues or risks in their own projects and never on your own 
 3. It needs the organization's write access, and is limited to 3 reports an hour and 10 a day
    per person.
 
-There are no delete tools. If the user wants something removed, tell them to do it in Meridian.
+No tool deletes a saved record or a work item (only a file attached to one). If the user wants something removed, tell them to do it in Meridian.
