@@ -1,6 +1,6 @@
 ---
 name: meridian
-description: Use when the user asks about their Meridian dashboard, projects, work items, sprints, requirements, risks, milestones, change requests, status reports, stakeholders, retrospectives, access reviews, team, timesheets or time tracking, or wants to log time, start or stop a timer, create or update a work item, save a status report, or report a problem with Meridian itself. Covers which Meridian MCP tool to call and the rules for writing safely.
+description: Use when the user asks about their Meridian dashboard, projects, work items, cycles, requirements, risks, milestones, change requests, status reports, stakeholders, retrospectives, access reviews, team, timesheets or time tracking, or wants to log time, start or stop a timer, create or update a work item, save a status report, or report a problem with Meridian itself. Covers which Meridian MCP tool to call and the rules for writing safely.
 ---
 
 # Meridian
@@ -26,7 +26,7 @@ use is simply not listed.
 | Who has or hasn't logged time for a week (admins) | `get_team_status` |
 | Time projects, tasks and tags to log against | `list_time_projects`, `list_time_tags` |
 | Stakeholders and their linked projects | `list_stakeholders`, `get_stakeholder` |
-| Sprint retrospectives and their action items | `list_retrospectives`, `get_retrospective`, `list_retro_action_items` |
+| Cycle retrospectives and their action items | `list_retrospectives`, `get_retrospective`, `list_retro_action_items` |
 | Who has access to which software, review due dates, an entry's history | `get_access_matrix`, `get_access_review_status`, `get_access_entry_history` |
 | Facts for drafting a status report (Admins, Scrum Masters) | `get_status_report_context` |
 | Is my timer running, and for how long? | `get_active_timer` |
@@ -49,7 +49,7 @@ rather than retrying.
 | Work items: list, open by key, search, states, history | `list_work_items`, `get_work_item`, `search_work_items`, `list_work_item_states`, `list_work_item_activity` |
 | My work items across projects (assigned, created, followed) | `list_my_work_items` |
 | Saved views, comments, notifications | `list_saved_views`, `run_saved_view`, `list_comments`, `list_notifications` |
-| Sprints and the sprint board | `list_sprints`, `get_sprint_board` |
+| Cycles and the cycle board | `list_cycles`, `get_cycle_board` |
 | Branch name and a Markdown brief to work from | `get_branch_name`, `get_work_item_prompt` |
 | Files attached to a work item | `list_attachments`, `get_attachment` |
 | Project members, labels, project access report (Admins) | `list_project_members`, `list_labels`, `get_project_membership_report` |
@@ -62,7 +62,7 @@ looks like `WEB-42`; prefer it over an id when the user gives one.
 ## Changing work items and requirements
 
 The work item tools (`create_work_item`, `update_work_item`, `move_work_item`, `archive_work_item`,
-`add_comment`, `bulk_update_work_items`, `complete_sprint` and the rest) and the requirement tools
+`add_comment`, `bulk_update_work_items`, `complete_cycle` and the rest) and the requirement tools
 (`create_requirement`, `update_requirement`, `assign_responsibility_role` and the rest) follow the same
 rules as time entries:
 
@@ -71,7 +71,7 @@ rules as time entries:
 2. Call with `dryRun: true`, show the user the preview, and only after they agree call again with
    `dryRun: false` and a fresh UUID v4 `idempotencyKey`.
 3. If a write is refused because the record changed, read it again and ask the user before retrying.
-4. Closing an item that still has open sub-items, completing a sprint and bulk updates change many
+4. Closing an item that still has open sub-items, completing a cycle and bulk updates change many
    records: list exactly what will change and get the user's explicit go-ahead.
 5. `delete_attachment` removes a file for good. Confirm the file name with the user first.
 
