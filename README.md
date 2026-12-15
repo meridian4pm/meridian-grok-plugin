@@ -83,8 +83,31 @@ Write (all need the organization's writes switch):
 | Requirements | `assign_responsibility_role`, `unassign_responsibility_role`, `create_requirement`, `update_requirement`, `add_requirement_link`, `remove_requirement_link`, `add_requirement_source`, `remove_requirement_source`, `pull_requirements`, `release_requirement`, `supersede_requirement` | `write:requirements` | Admins and Scrum Masters, when requirements are switched on. Needs the writes switch and the requirements permission. |
 
 Writes can be previewed first (`dryRun`), a retry never creates a duplicate, and edits refuse to
-overwrite a change made since you last looked. There are no tools that delete a saved record, approve or
-reject a change request, or move a work item to another project.
+overwrite a change made since you last looked.
+
+### Actions that reach other people or remove data
+
+With the writes switch on, and only with the write permissions you keep ticked on the Allow page:
+
+- **Send**: comments, @mentions, assigning a work item and changing its state notify teammates in
+  Meridian (`create_work_item`, `add_sub_work_item`, `convert_to_work_item`, `update_work_item`,
+  `move_work_item`, `bulk_update_work_items`, `mark_duplicate`, `add_comment`, `reply_to_comment`,
+  `edit_own_comment`), and by email where work item emails are on. `report_meridian_issue` emails a
+  problem report, with your email and role, to the Meridian team.
+- **Publish**: `create_status_report` publishes the report at once under your name to everyone who can see
+  the project.
+- **Delete**: `delete_attachment` permanently deletes a file attached to a work item. `remove_link`,
+  `remove_relation`, `remove_requirement_link` and `remove_requirement_source` remove one link, relation
+  or source. `discard_timer` throws away your running timer. `copy_work_item_states_from_project`
+  replaces the states of a project that has no work items.
+- **Change access**: `add_project_members` (Admins and Scrum Masters) adds workspace members to a project,
+  which lets them see it where your organization limits people to their projects.
+  `assign_responsibility_role` also adds the person to the project.
+
+There are no tools that delete a project, work item, comment, saved time entry or status report, approve or
+reject a change request, invite people or change anyone's workspace role or permissions, take payment, or
+move a work item to another project. Full list with who may use each tool:
+https://www.meridian4pm.com/mcp-server
 
 The skill asks the agent to preview with `dryRun` and confirm with you before any write.
 Every tool is limited to your own organization and your role's permissions in Meridian. Calls

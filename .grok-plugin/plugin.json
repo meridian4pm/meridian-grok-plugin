@@ -1,7 +1,7 @@
 {
   "name": "meridian",
-  "version": "1.4.0",
-  "description": "Ask about your Meridian dashboard, projects, work items, cycles, requirements, risks, milestones, change requests, status reports, stakeholders, retrospectives, access reviews and timesheets, and log time, run your timer, update work items or save status reports, through the hosted Meridian MCP server. Sign in with your Meridian account on first connect.",
+  "version": "1.4.1",
+  "description": "Ask about your Meridian dashboard, projects, work items, cycles, requirements, risks, milestones, change requests, status reports, stakeholders, retrospectives, access reviews and timesheets through the hosted Meridian MCP server. With writes on it can also log time, change work items and requirements, notify teammates through comments, mentions and assignments, publish status reports, delete attached files or links, add people to projects and email a problem report to the Meridian team. Sign in with your Meridian account on first connect.",
   "author": {
     "name": "Meridian",
     "url": "https://www.meridian4pm.com"
