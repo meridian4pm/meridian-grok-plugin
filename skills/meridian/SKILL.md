@@ -1,6 +1,6 @@
 ---
 name: meridian
-description: Use when the user asks about their Meridian dashboard, projects, work items, cycles, requirements, risks, milestones, change requests, status reports, stakeholders, retrospectives, access reviews, team, timesheets or time tracking, or wants to log time, start or stop a timer, create or update a work item, save a status report, or report a problem with Meridian itself. Covers which Meridian MCP tool to call and the rules for writing safely.
+description: Use when the user asks about their Meridian dashboard, projects, work items, cycles, requirements, pages, test cases, test runs and plans, delivery reports (velocity, burndown, control chart), risks, milestones, change requests, status reports, stakeholders, retrospectives, access reviews, team, timesheets or time tracking, or wants to log time, start or stop a timer, create or update a work item, write or run tests and record results, comment on a page, save a status report, or report a problem with Meridian itself. Covers which Meridian MCP tool to call and the rules for writing safely.
 ---
 
 # Meridian
@@ -54,17 +54,23 @@ rather than retrying.
 | Files attached to a work item | `list_attachments`, `get_attachment` |
 | Project members, labels, project access report (Admins) | `list_project_members`, `list_labels`, `get_project_membership_report` |
 | Requirements, their owners and the traceability matrix | `list_requirements`, `get_requirement`, `list_responsibility_roles`, `get_traceability_matrix` |
+| Pages: list, read as Markdown, versions, comment threads, approvals waiting for me | `list_pages`, `get_page`, `list_page_versions`, `list_page_comments`, `list_page_reviews`, `list_my_page_approvals` |
+| Tests: cases, plans, runs and results, requirement coverage, pass rate and test reports | `list_test_cases`, `get_test_case`, `list_test_plans`, `list_test_runs`, `get_test_run`, `get_requirement_coverage`, `get_test_report` |
+| Delivery reports (paid plans): control chart, cycle report and burndown, velocity, cumulative flow, created vs resolved | `get_control_chart`, `get_cycle_report`, `get_velocity`, `get_cumulative_flow`, `get_created_vs_resolved` |
+| Jira and ClickUp import history (Admins, Scrum Masters) | `list_work_item_imports` |
 | One script that combines several reads (when switched on) | `search_meridian_api`, `run_meridian_script` |
 
-Work items and requirements appear only when they are switched on for the organization. A work item key
+Work items, requirements, Pages, test management and delivery reports appear only when they are switched on for the organization. A work item key
 looks like `WEB-42`; prefer it over an id when the user gives one.
 
-## Changing work items and requirements
+## Changing work items, requirements, pages and tests
 
 The work item tools (`create_work_item`, `update_work_item`, `move_work_item`, `archive_work_item`,
-`add_comment`, `bulk_update_work_items`, `complete_cycle` and the rest) and the requirement tools
-(`create_requirement`, `update_requirement`, `assign_responsibility_role` and the rest) follow the same
-rules as time entries:
+`add_comment`, `bulk_update_work_items`, `create_cycle`, `update_cycle`, `complete_cycle` and the rest), the
+requirement and page comment tools (`create_requirement`, `update_requirement`, `assign_responsibility_role`,
+`add_page_comment`, `reply_to_page_comment` and the rest) and the test tools (`create_test_case`,
+`create_test_run`, `record_test_result`, `raise_bug_from_failure` and the rest) follow the same rules as time
+entries:
 
 1. Read first, so you have current ids, states and `expectedUpdatedAt` (or `expectedVersion`) values.
    Never guess an id, a state or a person.
@@ -74,6 +80,12 @@ rules as time entries:
 4. Closing an item that still has open sub-items, completing a cycle and bulk updates change many
    records: list exactly what will change and get the user's explicit go-ahead.
 5. `delete_attachment` removes a file for good. Confirm the file name with the user first.
+6. A test case you create is a draft: a person reviews and approves it in Meridian. `record_test_result`
+   replaces the case's current result (the earlier one stays in its history), so confirm the case and the
+   result with the user. `raise_bug_from_failure` creates a bug and notifies its assignee: show the draft
+   from the dry run first.
+7. Comments and @mentions on pages notify people, and so does a change to a requirement's text while test
+   management is on (the owners of the test cases that verify it). Say so before you post or save.
 
 ## Writing time entries
 
